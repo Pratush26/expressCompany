@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users Details</title>
+    <link rel="stylesheet" href="/utility.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-800 min-h-screen p-5">
+    <h1 class="text-center text-2xl font-bold text-white mb-5">All Users</h1>
+
+    <!-- Search Form -->
+    <div class="flex justify-center mb-5">
+        <form action="/list" method="get" class="w-1/2 flex gap-2">
+            <input 
+                type="search" 
+                name="search" 
+                placeholder="Search users" 
+                value="<%= searchQuery %>"
+                class="p-2 w-full border border-gray-700 rounded bg-gray-700 text-white placeholder-gray-400"
+            >
+            <button type="submit" class="p-2 bg-blue-500 text-white rounded cursor-pointer hover:bg-blue-600 transition">
+                Search
+            </button>
+        </form>
+    </div>
+
+    <!-- Users List -->
+    <div class="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 m-auto gap-6">
+        <% if (users && users.length > 0) { %>
+            <% users.forEach(user => { %>
+                <div class="bg-gray-900 p-4 size-60 rounded-lg shadow-lg flex flex-col items-center gap-3">
+                    <img src="<%= user.image || 'https://via.placeholder.com/100' %>" alt="User" 
+                         class="rounded-full size-20 object-cover border-4 border-zinc-500">
+                    <span class="text-white font-semibold"><%= user.name %></span>
+                    <span class="text-gray-400 text-sm"><%= user.email %></span>
+
+                    <!-- Action Buttons -->
+                    <form action="/delete/<%= user._id %>" method="post" class="flex gap-2">
+                        <button type="submit" class="p-2 bg-red-500 text-white rounded cursor-pointer hover:bg-red-600 transition">Delete</button>
+                        <a href="/edit/<%= user._id %>" class="p-2 bg-yellow-500 text-white rounded cursor-pointer hover:bg-yellow-600 transition">Edit</a>
+                    </form>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <!-- Show "No users found" if search fails -->
+            <div class="col-span-3 text-center text-white font-semibold">No users found!</div>
+        <% } %>
+    </div>
+</body>
+
+</html>
